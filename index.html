@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="sport">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXDRIVE — аренда премиальных автомобилей в Душанбе</title>
+  <meta name="description" content="Демонстрационный сайт LUXDRIVE: премиальные суперкары, гиперкары и бизнес-автомобили. Главный город — Душанбе, а также Дубай, Монте-Карло, Лондон и Майами." />
+  <meta name="theme-color" content="#070314" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LUXDRIVE" />
+  <meta property="og:title" content="LUXDRIVE — DRIVE BEYOND ORDINARY." />
+  <meta property="og:description" content="Демонстрационный премиальный сервис аренды автомобилей: Душанбе и международные направления." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=82" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Изображения могут завершиться ошибкой до загрузки app.js. */
+    window.luxImageFallback = window.luxImageFallback || function (img) {
+      if (!img || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      img.removeAttribute('onerror');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#120b2a"/><text x="400" y="260" text-anchor="middle" fill="#C4A7FF" font-family="Arial" font-size="28">LUXDRIVE</text></svg>';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="home">
+  <div id="preloader-root"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div class="hero-ring" aria-hidden="true"></div>
+      <div class="hero-ring hero-ring-2" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Душанбе · Таджикистан — главный город LUXDRIVE</span></div>
+          <p class="hero-lead">DRIVE BEYOND ORDINARY.</p>
+          <h1 class="hero-title" id="heroTitle">Премиальная аренда<br /><span class="accent-word">без границ</span></h1>
+          <p class="hero-subtitle">Суперкары, гиперкары и представительские автомобили для поездок по Душанбе и международным направлениям. Демонстрационный сервис с честными условиями.</p>
+
+          <div class="hero-metrics" aria-label="Демонстрационные показатели каталога">
+            <div class="metric-item"><div class="metric-value"><span data-counter="24">0</span></div><div class="metric-label">автомобилей в каталоге</div></div>
+            <div class="metric-item"><div class="metric-value"><span data-counter="5">0</span></div><div class="metric-label">городов направлений</div></div>
+            <div class="metric-item"><div class="metric-value"><span data-counter="4">0</span></div><div class="metric-label">класса автомобилей</div></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="fleet.html">Смотреть автопарк</a>
+            <button type="button" class="btn btn-secondary" data-open-booking>Забронировать</button>
+          </div>
+        </div>
+
+        <div class="hero-car-stage" data-parallax>
+          <div class="hero-car-glow" aria-hidden="true"></div>
+          <div class="hero-car-frame">
+            <img id="heroImage" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1800&h=900&q=82" alt="Иллюстрация премиального спортивного автомобиля" fetchpriority="high" onerror="luxImageFallback(this)" />
+            <div class="hero-car-caption">
+              <span class="hero-car-tag">Демонстрационный автопарк · Душанбе</span>
+              <span>Фотографии носят иллюстративный характер</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <span>Листайте вниз</span>
+          <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-booking-section" aria-label="Быстрый подбор автомобиля">
+      <div class="container">
+        <div class="quick-booking-card reveal">
+          <form class="quick-booking-form" id="quickBookingForm" novalidate>
+            <div class="qb-field">
+              <label for="qbCity">Город</label>
+              <select class="qb-control" id="qbCity" name="city" data-city-select aria-label="Город аренды"></select>
+            </div>
+            <div class="qb-field">
+              <label for="qbCategory">Класс</label>
+              <select class="qb-control" id="qbCategory" name="category">
+                <option value="all">Все автомобили</option>
+                <option value="Supercars">Суперкары</option>
+                <option value="Hypercars">Гиперкары</option>
+                <option value="Luxury SUVs">Внедорожники</option>
+                <option value="Business &amp; GT">Бизнес и GT</option>
+              </select>
+            </div>
+            <div class="qb-field">
+              <label for="qbPickup">Получение</label>
+              <input class="qb-control" type="date" id="qbPickup" name="pickup" />
+            </div>
+            <div class="qb-field">
+              <label for="qbReturn">Возврат</label>
+              <input class="qb-control" type="date" id="qbReturn" name="return" />
+            </div>
+            <button class="btn btn-primary" type="submit">Подобрать автомобиль</button>
+          </form>
+          <p class="quick-booking-hint" id="quickBookingHint" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Производители в каталоге">
+      <div class="container">
+        <p class="trust-label">Избранные марки в демонстрационном каталоге</p>
+        <div class="brands-grid">
+          <span class="brand-pill">Lamborghini</span>
+          <span class="brand-pill">Ferrari</span>
+          <span class="brand-pill">Porsche</span>
+          <span class="brand-pill">McLaren</span>
+          <span class="brand-pill">Rolls-Royce</span>
+          <span class="brand-pill">Bentley</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits" aria-labelledby="benefitsTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Почему LUXDRIVE</span></div>
+          <h2 class="section-title" id="benefitsTitle">Сервис, созданный <span class="accent-word">вокруг поездки</span></h2>
+          <p class="section-subtitle">Простой подбор, прозрачная демонстрационная стоимость и внимательное отношение к деталям — от первого клика до подачи автомобиля.</p>
+          <span class="demo-disclaimer">Описание сервиса носит демонстрационный характер</span>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card reveal" data-spotlight>
+            <div class="bento-glow" aria-hidden="true"></div>
+            <span class="bento-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div><h3 class="bento-title">Душанбе — главный город</h3><p class="bento-desc">Автомобили в каталоге по умолчанию доступны в Душанбе. Часы и фильтры перестраиваются под выбранный город.</p></div>
+            <div class="bento-visual-strip"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&h=220&q=80" alt="Иллюстрация ночного города" loading="lazy" onerror="luxImageFallback(this)" /></div>
+          </article>
+          <article class="bento-card reveal" data-spotlight>
+            <div class="bento-glow" aria-hidden="true"></div>
+            <span class="bento-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span>
+            <div><h3 class="bento-title">24 автомобиля, 4 класса</h3><p class="bento-desc">От гиперкаров до представительских седанов. Сравните характеристики и выберите подходящий формат поездки.</p></div>
+            <div class="bento-visual-strip"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&h=220&q=80" alt="Иллюстрация премиального автомобиля" loading="lazy" onerror="luxImageFallback(this)" /></div>
+          </article>
+          <article class="bento-card reveal" data-spotlight>
+            <div class="bento-glow" aria-hidden="true"></div>
+            <span class="bento-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3 class="bento-title">Международные направления</h3><p class="bento-desc">Дубай, Монте-Карло, Лондон и Майами доступны в переключателе городов и влияют на каталог и бронирование.</p></div>
+            <div class="bento-visual-strip"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=700&h=220&q=80" alt="Иллюстрация международного направления" loading="lazy" onerror="luxImageFallback(this)" /></div>
+          </article>
+          <article class="bento-card reveal" data-spotlight>
+            <div class="bento-glow" aria-hidden="true"></div>
+            <span class="bento-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span>
+            <div><h3 class="bento-title">Прозрачная заявка</h3><p class="bento-desc">Калькулятор и форма показывают ориентировочный расчёт и прямо сообщают, что бронирование не отправляется.</p></div>
+            <div class="bento-visual-strip"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=700&h=220&q=80" alt="Иллюстрация спортивного автомобиля" loading="lazy" onerror="luxImageFallback(this)" /></div>
+          </article>
+          <article class="bento-card reveal" data-spotlight>
+            <div class="bento-glow" aria-hidden="true"></div>
+            <span class="bento-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V9m5 9V5m5 13v-7m5 7V3"/></svg></span>
+            <div><h3 class="bento-title">Режим SPORT / TRACK</h3><p class="bento-desc">Переключатель меняет визуальный характер интерфейса и сохраняется в браузере между страницами и визитами.</p></div>
+            <div class="bento-visual-strip"><img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=700&h=220&q=80" alt="Иллюстрация автомобиля" loading="lazy" onerror="luxImageFallback(this)" /></div>
+          </article>
+          <article class="bento-card reveal" data-spotlight>
+            <div class="bento-glow" aria-hidden="true"></div>
+            <span class="bento-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/></svg></span>
+            <div><h3 class="bento-title">Звук двигателя</h3><p class="bento-desc">Реальные демонстрационные записи запускаются только после нажатия. Это записи других моделей, не звук конкретного авто.</p></div>
+            <div class="bento-visual-strip"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&h=220&q=80" alt="Иллюстрация автомобиля" loading="lazy" onerror="luxImageFallback(this)" /></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fleet" aria-labelledby="fleetTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Избранное из каталога</span></div>
+          <h2 class="section-title" id="fleetTitle">Автомобили, которые <span class="accent-word">запоминаются</span></h2>
+          <p class="section-subtitle">Небольшая подборка из полного каталога. Все характеристики и цены указаны как демонстрационные.</p>
+        </div>
+        <div class="car-grid fleet-grid" id="fleetPreview"></div>
+        <div style="text-align:center;margin-top:34px;"><a class="btn btn-secondary" href="fleet.html">Открыть весь автопарк</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="process" aria-labelledby="processTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Как это работает</span></div>
+          <h2 class="section-title" id="processTitle">Четыре шага до <span class="accent-word">поездки</span></h2>
+          <p class="section-subtitle">Демонстрационный сценарий показывает, как выглядел бы процесс бронирования в готовом сервисе.</p>
+        </div>
+        <div class="steps-wrapper" id="stepsWrapper">
+          <div class="steps-progress-track" aria-hidden="true"><div class="steps-progress-fill"></div></div>
+          <article class="step-card reveal"><div class="step-number">01</div><h3 class="step-title">Выберите город</h3><p class="step-desc">Душанбе выбран по умолчанию; доступны ещё четыре международных направления.</p></article>
+          <article class="step-card reveal"><div class="step-number">02</div><h3 class="step-title">Подберите автомобиль</h3><p class="step-desc">Используйте фильтры, поиск и сравнение характеристик в каталоге.</p></article>
+          <article class="step-card reveal"><div class="step-number">03</div><h3 class="step-title">Уточните условия</h3><p class="step-desc">Калькулятор покажет демонстрационную стоимость с учётом скидки и услуг.</p></article>
+          <article class="step-card reveal"><div class="step-number">04</div><h3 class="step-title">Получите заявку</h3><p class="step-desc">Форма сформирует экран подтверждения. Реальная отправка данных не выполняется.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="geography" aria-labelledby="geoTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>География LUXDRIVE</span></div>
+          <h2 class="section-title" id="geoTitle">Пять городов. <span class="accent-word">Один стандарт.</span></h2>
+          <p class="section-subtitle">Душанбе — главный город сервиса. Остальные направления представлены для демонстрации международного формата.</p>
+        </div>
+        <div class="city-grid" id="cityGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator" aria-labelledby="calcTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Калькулятор аренды</span></div>
+          <h2 class="section-title" id="calcTitle">Рассчитайте <span class="accent-word">ориентировочную стоимость</span></h2>
+          <p class="section-subtitle">Тарифы, скидки и услуги ниже — демонстрационные данные, а не коммерческое предложение.</p>
+        </div>
+
+        <div class="calc-container reveal">
+          <div>
+            <div class="calc-group">
+              <div class="calc-label-row"><label for="calcCarSelect">Автомобиль</label></div>
+              <select class="qb-control" id="calcCarSelect"></select>
+              <p class="calc-selected-car">Цена за сутки взята из демонстрационного каталога.</p>
+            </div>
+            <div class="calc-group">
+              <div class="calc-label-row"><span>Срок аренды</span><span class="calc-days-pill" id="calcDaysLabel">3 дня</span></div>
+              <input class="calc-range" type="range" id="calcDaysRange" min="1" max="30" value="3" aria-label="Количество дней аренды" />
+              <div class="calc-scale" aria-hidden="true"><span>1 день</span><span>7 дней</span><span>15 дней</span><span>30 дней</span></div>
+            </div>
+            <div class="calc-group">
+              <div class="calc-label-row"><span>Дополнительные услуги (демо)</span></div>
+              <div class="calc-addons">
+                <label class="addon-toggle"><span class="addon-info"><input type="checkbox" id="addonDriver" />Второй водитель</span><span class="addon-price">+$350 / сутки</span></label>
+                <label class="addon-toggle"><span class="addon-info"><input type="checkbox" id="addonInsurance" />Расширенная защита</span><span class="addon-price">+$220 / сутки</span></label>
+                <label class="addon-toggle"><span class="addon-info"><input type="checkbox" id="addonDelivery" />Подача автомобиля</span><span class="addon-price">+$290</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div>
+              <h3>Ваш расчёт</h3>
+              <div class="summary-row"><span>Автомобиль</span><span id="calcCarName">—</span></div>
+              <div class="summary-row"><span>Сутки × <span id="sumDays">3</span></span><span id="sumBase">$0</span></div>
+              <div class="summary-row"><span>Услуги</span><span id="sumAddons">$0</span></div>
+              <div class="summary-row discount"><span>Скидка <span id="sumDiscountPct">0%</span></span><span id="sumDiscount">−$0</span></div>
+            </div>
+            <div>
+              <div class="summary-total"><span>Итого (демо)</span><span class="summary-total-val" id="sumTotal">$0</span></div>
+              <button type="button" class="btn btn-primary" id="calcBookBtn" style="width:100%;margin-top:18px;">Оформить заявку</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparison" aria-labelledby="compareTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Сравнение моделей</span></div>
+          <h2 class="section-title" id="compareTitle">Найдите <span class="accent-word">свой характер</span></h2>
+          <p class="section-subtitle">Сравните две модели из каталога по демонстрационным характеристикам и стоимости.</p>
+        </div>
+        <div class="compare-selectors reveal">
+          <select class="qb-control" id="compareSelectA" aria-label="Первый автомобиль для сравнения"></select>
+          <span class="vs-badge" aria-hidden="true">VS</span>
+          <select class="qb-control" id="compareSelectB" aria-label="Второй автомобиль для сравнения"></select>
+        </div>
+        <div id="compareTableWrap" class="reveal"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="testimTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Отзывы</span></div>
+          <h2 class="section-title" id="testimTitle">Что говорят <span class="accent-word">гости сервиса</span></h2>
+          <p class="section-subtitle">Ниже — демонстрационные примеры оформления отзывов, а не реальные публикации клиентов.</p>
+        </div>
+        <div class="testimonial-stage reveal">
+          <article class="testimonial-card" id="testimonialCard">
+            <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+            <blockquote class="testimonial-quote" id="testimQuote"></blockquote>
+            <div class="testimonial-author">
+              <span class="testimonial-avatar" id="testimAvatar" aria-hidden="true">АВ</span>
+              <div><strong id="testimName">—</strong><div class="metric-label" id="testimMeta">—</div></div>
+            </div>
+          </article>
+          <div class="testimonial-controls">
+            <button class="slider-arrow" type="button" id="prevTestimBtn" aria-label="Предыдущий отзыв">←</button>
+            <div class="slider-dots" id="testimDots" aria-label="Выбрать отзыв"></div>
+            <button class="slider-arrow" type="button" id="nextTestimBtn" aria-label="Следующий отзыв">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>FAQ</span></div>
+          <h2 class="section-title" id="faqTitle">Частые <span class="accent-word">вопросы</span></h2>
+          <p class="section-subtitle">Ответы относятся к демонстрационной версии сайта. Условия реального сервиса пока не подтверждены.</p>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="finalCtaTitle">
+      <div class="container">
+        <div class="final-cta-card reveal">
+          <img class="final-cta-bg" id="ctaImage" src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1600&h=800&q=82" alt="Иллюстрация премиального автомобиля" loading="lazy" onerror="luxImageFallback(this)" />
+          <div class="final-cta-content">
+            <div class="pill-badge"><span class="spark-dot"></span><span>Готовы к демонстрационной поездке?</span></div>
+            <h2 class="section-title" id="finalCtaTitle">DRIVE BEYOND <span class="accent-word">ORDINARY</span></h2>
+            <p class="section-subtitle" style="margin-bottom:24px;">Выберите автомобиль из каталога или сформируйте демонстрационную заявку прямо сейчас.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="fleet.html">Перейти в автопарк</a>
+              <a class="btn btn-secondary" href="contacts.html">Контакты</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="booking-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

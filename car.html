@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="sport">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автомобиль — LUXDRIVE</title>
+  <meta name="description" content="Демонстрационная страница автомобиля LUXDRIVE: характеристики, галерея, доступные города и форма заявки." />
+  <meta name="theme-color" content="#070314" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LUXDRIVE" />
+  <meta property="og:title" content="Автомобиль LUXDRIVE — характеристики и галерея" />
+  <meta property="og:description" content="Демонстрационная карточка автомобиля из каталога LUXDRIVE." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=82" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Изображения могут завершиться ошибкой до загрузки app.js. */
+    window.luxImageFallback = window.luxImageFallback || function (img) {
+      if (!img || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      img.removeAttribute('onerror');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#120b2a"/><text x="400" y="260" text-anchor="middle" fill="#C4A7FF" font-family="Arial" font-size="28">LUXDRIVE</text></svg>';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/car.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="car">
+  <div id="preloader-root"></div>
+  <div id="site-header"></div>
+
+  <main id="carPage">
+    <section class="page-hero car-hero" aria-labelledby="carName">
+      <div class="container">
+        <div class="pill-badge"><span class="spark-dot"></span><span><a href="fleet.html" style="color:inherit;">Автопарк</a> / Карточка автомобиля</span></div>
+        <p class="section-subtitle">Демонстрационные характеристики, галерея, доступность по городам и форма заявки.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-label="Информация об автомобиле">
+      <div class="container">
+        <div class="car-layout" data-sound-scope>
+          <div>
+            <button type="button" class="car-main-frame" id="carMainButton" aria-label="Открыть галерею автомобиля">
+              <img id="carMainImage" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1400&h=900&q=82" alt="Иллюстрация автомобиля" onerror="luxImageFallback(this)" />
+              <span class="car-open-hint">Открыть галерею</span>
+            </button>
+            <div class="car-thumbs" id="carThumbs" aria-label="Миниатюры галереи"></div>
+          </div>
+
+          <aside class="car-summary">
+            <div class="car-category-line">
+              <span class="pill-badge" style="margin:0;" id="carCategory">—</span>
+              <span class="metric-label">Демо-карточка</span>
+            </div>
+            <p class="car-brand" id="carBrand">—</p>
+            <h1 class="car-title" id="carName" style="font-size:clamp(1.8rem,3vw,2.6rem);">—</h1>
+            <p class="car-city-tag">Характеристики и цены приведены для демонстрации.</p>
+            <div class="car-summary-price"><span>Стоимость аренды</span><strong id="carPrice">—</strong></div>
+            <button type="button" class="btn btn-primary" id="carBookButton">Забронировать</button>
+            <div class="car-sound-row">
+              <button type="button" class="engine-sound-btn" id="carSoundButton" data-sound-car="" aria-pressed="false" title="Демонстрационная запись звука двигателя другой модели">
+                <span class="sound-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span class="sound-btn-label">Звук двигателя</span>
+              </button>
+            </div>
+            <p class="car-sound-toast" id="carSoundToast" data-sound-toast role="status"></p>
+            <p class="form-legal-note">Запись звука не относится к конкретной модели и запускается только после нажатия.</p>
+          </aside>
+        </div>
+
+        <div class="section-header reveal" style="margin-top:64px;text-align:left;">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Характеристики</span></div>
+          <h2 class="section-title">Технический <span class="accent-word">профиль</span></h2>
+          <p class="section-subtitle" style="margin-left:0;">Данные приведены как демонстрационные и не являются официальными спецификациями.</p>
+        </div>
+
+        <div class="spec-panel reveal" id="carSpecs">
+          <div class="spec-grid">
+            <div class="spec-tile"><span>Мощность</span><strong id="carPower">—</strong></div>
+            <div class="spec-tile"><span>Разгон 0–100 км/ч</span><strong id="carAcceleration">—</strong></div>
+            <div class="spec-tile"><span>Максимальная скорость</span><strong id="carTopSpeed">—</strong></div>
+          </div>
+          <dl class="spec-table">
+            <div><dt>Двигатель</dt><dd id="carEngine">—</dd></div>
+            <div><dt>Коробка передач</dt><dd id="carTransmission">—</dd></div>
+            <div><dt>Мест</dt><dd id="carSeats">—</dd></div>
+            <div><dt>Класс</dt><dd id="carCategorySpec">—</dd></div>
+          </dl>
+          <p class="car-description" id="carDescription">—</p>
+
+          <h3 style="font-family:var(--font-display);margin-top:28px;">Доступность по городам (демо)</h3>
+          <div class="city-chip-list" id="carCities"></div>
+          <p class="availability-note" id="carAvailabilityNote"></p>
+        </div>
+
+        <div class="section-header reveal" style="margin-top:64px;text-align:left;">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Заявка</span></div>
+          <h2 class="section-title">Оформить <span class="accent-word">демонстрационную заявку</span></h2>
+          <p class="section-subtitle" style="margin-left:0;">Формы не отправляют данные на сервер. Подтверждение появится только на экране.</p>
+        </div>
+        <div class="inline-booking reveal booking-anchor" id="inlineBooking"></div>
+
+        <div class="section-header reveal" style="margin-top:64px;text-align:left;">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Похожие автомобили</span></div>
+          <h2 class="section-title">Другие автомобили <span class="accent-word">этого класса</span></h2>
+        </div>
+        <div class="fleet-grid" id="similarCars"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="booking-root"></div>
+
+  <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Галерея автомобиля" aria-hidden="true">
+    <div class="modal-dialog lightbox-dialog">
+      <button type="button" class="modal-close" data-close-modal="lightbox" aria-label="Закрыть галерею">✕</button>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Предыдущее фото">←</button>
+        <img id="lightboxImage" src="" alt="Иллюстрация автомобиля" onerror="luxImageFallback(this)" />
+        <button type="button" class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Следующее фото">→</button>
+      </div>
+      <p class="lightbox-counter" id="lightboxCounter">1 / 3</p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/car.js"></script>
+</body>
+</html>

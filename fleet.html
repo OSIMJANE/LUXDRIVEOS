@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="sport">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автопарк — LUXDRIVE</title>
+  <meta name="description" content="Каталог LUXDRIVE: 24 демонстрационных автомобиля — суперкары, гиперкары, внедорожники и бизнес-седаны. Фильтры по городу, классу, цене и мощности." />
+  <meta name="theme-color" content="#070314" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LUXDRIVE" />
+  <meta property="og:title" content="Автопарк LUXDRIVE — 24 премиальных автомобиля" />
+  <meta property="og:description" content="Демонстрационный каталог премиальных автомобилей с фильтрами по Душанбе и международным направлениям." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=82" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Изображения могут завершиться ошибкой до загрузки app.js. */
+    window.luxImageFallback = window.luxImageFallback || function (img) {
+      if (!img || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      img.removeAttribute('onerror');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#120b2a"/><text x="400" y="260" text-anchor="middle" fill="#C4A7FF" font-family="Arial" font-size="28">LUXDRIVE</text></svg>';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/fleet.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="fleet">
+  <div id="preloader-root"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" aria-labelledby="fleetPageTitle">
+      <div class="container">
+        <div class="pill-badge"><span class="spark-dot"></span><span>Каталог · демонстрационные данные</span></div>
+        <h1 id="fleetPageTitle">Автопарк <span class="accent-word">LUXDRIVE</span></h1>
+        <p>24 автомобиля в четырёх классах. По умолчанию открыты автомобили, доступные в Душанбе; выберите другое направление, чтобы увидеть его демонстрационный состав.</p>
+        <span class="demo-disclaimer">Характеристики, цены и наличие не подтверждены реальным сервисом</span>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-label="Каталог автомобилей">
+      <div class="container">
+        <div class="fleet-toolbar reveal">
+          <div class="fleet-toolbar-top">
+            <div class="fleet-filters" id="fleetFilters" role="group" aria-label="Фильтр по классу автомобиля">
+              <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">Все автомобили</button>
+              <button type="button" class="filter-btn" data-category="Supercars" aria-pressed="false">Суперкары</button>
+              <button type="button" class="filter-btn" data-category="Hypercars" aria-pressed="false">Гиперкары</button>
+              <button type="button" class="filter-btn" data-category="Luxury SUVs" aria-pressed="false">Внедорожники</button>
+              <button type="button" class="filter-btn" data-category="Business &amp; GT" aria-pressed="false">Бизнес и GT</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="fleetReset">Сбросить фильтры</button>
+          </div>
+
+          <div class="fleet-controls-grid">
+            <div class="fleet-control">
+              <label for="fleetSearch">Поиск по марке или модели</label>
+              <input type="search" class="filter-select" id="fleetSearch" placeholder="Например, Ferrari или GT3" />
+            </div>
+            <div class="fleet-control">
+              <label for="fleetCity">Город аренды</label>
+              <select class="filter-select" id="fleetCity"></select>
+            </div>
+            <div class="fleet-control">
+              <label for="fleetCategoryMobile">Класс</label>
+              <select class="filter-select" id="fleetCategoryMobile"></select>
+            </div>
+            <div class="fleet-control">
+              <label for="fleetSort">Сортировка</label>
+              <select class="filter-select" id="fleetSort">
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="power-desc">По мощности</option>
+                <option value="accel-asc">По разгону 0–100</option>
+                <option value="alphabet">По алфавиту</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet-meta">
+          <div class="fleet-count">Показано: <strong id="fleetCount">—</strong></div>
+          <p class="fleet-date-summary" id="fleetDateSummary" hidden></p>
+        </div>
+        <div class="fleet-banner" id="fleetFilterBanner" hidden><span class="spark-dot"></span><span id="fleetFilterText"></span></div>
+
+        <h2 class="visually-hidden">Список автомобилей</h2>
+        <div class="fleet-grid" id="fleetGrid"></div>
+
+        <p class="fleet-note">Звук двигателя воспроизводится только после нажатия и является демонстрационной записью другого автомобиля, не звуком конкретной модели. Фотографии иллюстративные.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="booking-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/fleet.js"></script>
+</body>
+</html>

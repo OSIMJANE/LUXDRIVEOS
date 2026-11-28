@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="sport">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты — LUXDRIVE</title>
+  <meta name="description" content="Контакты демонстрационного сервиса LUXDRIVE: Душанбе как главный город, международные направления, форма обращения и ответы на вопросы." />
+  <meta name="theme-color" content="#070314" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LUXDRIVE" />
+  <meta property="og:title" content="Контакты LUXDRIVE — Душанбе и международные направления" />
+  <meta property="og:description" content="Демонстрационные контакты и форма обращения LUXDRIVE. Реальные реквизиты пока не указаны." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=82" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Изображения могут завершиться ошибкой до загрузки app.js. */
+    window.luxImageFallback = window.luxImageFallback || function (img) {
+      if (!img || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      img.removeAttribute('onerror');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#120b2a"/><text x="400" y="260" text-anchor="middle" fill="#C4A7FF" font-family="Arial" font-size="28">LUXDRIVE</text></svg>';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/contacts.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="contacts">
+  <div id="preloader-root"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" aria-labelledby="contactsTitle">
+      <div class="container">
+        <div class="pill-badge"><span class="spark-dot"></span><span>Контакты · демонстрационный проект</span></div>
+        <h1 id="contactsTitle">Связаться с <span class="accent-word">LUXDRIVE</span></h1>
+        <p>Главный город сервиса — Душанбе, Таджикистан. Международные направления доступны в переключателе городов и влияют на каталог и формы.</p>
+        <span class="demo-disclaimer">Реальные телефоны, адреса и реквизиты пока не указаны</span>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="contactFormTitle">
+      <div class="container">
+        <div class="contact-grid">
+          <aside class="contact-info-card reveal">
+            <span class="contact-main-badge"><span class="spark-dot"></span>Основной город: Душанбе</span>
+            <div class="contact-info-row">
+              <span>Город</span>
+              <strong>Душанбе, Таджикистан</strong>
+              <p>Главное направление демонстрационного сервиса. Часы в шапке показывают местное время по IANA-зоне Asia/Dushanbe.</p>
+            </div>
+            <div class="contact-info-row">
+              <span>Email</span>
+              <strong class="placeholder">demo@luxdrive.example</strong>
+              <p>Заполните реальный адрес при запуске сервиса. Домен <code>.example</code> зарезервирован и не является почтовым ящиком.</p>
+            </div>
+            <div class="contact-info-row">
+              <span>Телефон</span>
+              <strong class="placeholder">+992 00 000 0000</strong>
+              <p>Номер намеренно не указан: демонстрация не должна создавать впечатление реальной службы поддержки.</p>
+            </div>
+            <div class="contact-info-row">
+              <span>Адрес подачи</span>
+              <strong class="placeholder">указать при запуске</strong>
+              <p>Условия подачи автомобиля и точки встречи требуют подтверждения оператором сервиса.</p>
+            </div>
+            <div class="contact-info-row">
+              <span>Международные направления</span>
+              <strong>Дубай · Монте-Карло · Лондон · Майами</strong>
+              <p>Присутствуют в каталоге и формах как демонстрационные локации.</p>
+            </div>
+          </aside>
+
+          <div class="reveal">
+            <h2 class="section-title" id="contactFormTitle" style="text-align:left;font-size:clamp(1.8rem,3vw,2.4rem);">Написать <span class="accent-word">в сервис</span></h2>
+            <p class="section-subtitle" style="margin:0 0 22px;">Форма проверяет поля и показывает честное демонстрационное подтверждение. Сообщение никуда не отправляется.</p>
+            <div class="contact-form-card">
+              <form class="contact-form" id="contactForm" novalidate>
+                <div class="form-group">
+                  <label for="contactName">Имя *</label>
+                  <input class="form-input" type="text" id="contactName" name="name" placeholder="Как к вам обращаться" required minlength="2" />
+                  <span class="error-msg">Укажите имя (минимум 2 символа)</span>
+                </div>
+                <div class="form-group">
+                  <label for="contactPhone">Телефон *</label>
+                  <input class="form-input" type="tel" id="contactPhone" name="phone" placeholder="+992 00 000 0000" required />
+                  <span class="error-msg">Укажите корректный номер телефона</span>
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Электронная почта *</label>
+                  <input class="form-input" type="email" id="contactEmail" name="email" placeholder="name@example.com" required />
+                  <span class="error-msg">Введите корректный адрес электронной почты</span>
+                </div>
+                <div class="form-group">
+                  <label for="contactCity">Город *</label>
+                  <select class="form-input" id="contactCity" name="city" data-city-select aria-label="Город обращения"></select>
+                  <span class="error-msg">Выберите город</span>
+                </div>
+                <div class="form-group full">
+                  <label for="contactMessage">Сообщение *</label>
+                  <textarea class="form-input" id="contactMessage" name="message" rows="5" placeholder="Опишите поездку, даты или вопрос (минимум 10 символов)" required></textarea>
+                  <span class="error-msg">Напишите сообщение (минимум 10 символов)</span>
+                </div>
+                <div class="full"><button type="submit" class="btn btn-primary">Показать демонстрационное подтверждение</button></div>
+              </form>
+              <div class="contact-success" id="contactSuccess" hidden role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="socials" aria-labelledby="socialsTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Социальные сети</span></div>
+          <h2 class="section-title" id="socialsTitle">Плейсхолдеры <span class="accent-word">для будущих каналов</span></h2>
+          <p class="section-subtitle">Ссылки не ведут в реальные аккаунты: замените их на официальные страницы при запуске проекта.</p>
+        </div>
+        <div class="social-grid reveal" style="justify-content:center;">
+          <span class="social-placeholder">Instagram — LUXDRIVE</span>
+          <span class="social-placeholder">Telegram — LUXDRIVE</span>
+          <span class="social-placeholder">WhatsApp — LUXDRIVE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts-cities" aria-labelledby="contactsCitiesTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>Направления</span></div>
+          <h2 class="section-title" id="contactsCitiesTitle">Города <span class="accent-word">LUXDRIVE</span></h2>
+          <p class="section-subtitle">Душанбе — главный город. Каждая карточка ведёт в отфильтрованный каталог автомобилей.</p>
+        </div>
+        <div class="city-grid" id="contactsCityGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="contactsFaqTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="pill-badge"><span class="spark-dot"></span><span>FAQ</span></div>
+          <h2 class="section-title" id="contactsFaqTitle">Ответы на <span class="accent-word">вопросы</span></h2>
+          <p class="section-subtitle">Краткая версия часто задаваемых вопросов; полный список — на главной странице.</p>
+        </div>
+        <div class="faq-list contacts-faq reveal" id="contactsFaq"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="booking-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/contacts.js"></script>
+</body>
+</html>
